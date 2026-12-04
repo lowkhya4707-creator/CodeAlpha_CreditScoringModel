@@ -1,0 +1,1 @@
+(.venv) PS C:\Users\Lowkii\OneDrive\Desktop\CodeAlpha_CreditScoringModel>

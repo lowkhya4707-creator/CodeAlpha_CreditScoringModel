@@ -1,3 +1,4 @@
+from sklearn.metrics import ConfusionMatrixDisplay, RocCurveDisplay
 from sklearn.linear_model import LogisticRegression
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
@@ -222,4 +223,74 @@ best_model = models[best_model_name]
 
 print("\nBEST MODEL:", best_model_name)
 print("\nMODEL TRAINING COMPLETED!")
+
+# ==========================================
+# STEP 8: MODEL PERFORMANCE VISUALIZATION
+# ==========================================
+
+print("\n========== MODEL VISUALIZATION ==========")
+
+# 1. Confusion Matrices
+for model_name, model in models.items():
+
+    y_pred = model.predict(X_test)
+
+    ConfusionMatrixDisplay.from_predictions(
+        y_test,
+        y_pred,
+        display_labels=["Good Credit", "Bad Credit"],
+        cmap="Blues"
+    )
+
+    plt.title(f"{model_name} - Confusion Matrix")
+    plt.tight_layout()
+
+    filename = model_name.lower().replace(" ", "_")
+
+    plt.savefig(
+        f"graphs/{filename}_confusion_matrix.png"
+    )
+    plt.show()
+
+# 2. ROC Curve Comparison
+plt.figure(figsize=(8, 6))
+
+for model_name, model in models.items():
+
+    RocCurveDisplay.from_estimator(
+        model,
+        X_test,
+        y_test,
+        name=model_name
+    )
+
+plt.plot(
+    [0, 1],
+    [0, 1],
+    linestyle="--",
+    label="Random Classifier"
+)
+
+plt.title("ROC Curve Comparison")
+plt.tight_layout()
+plt.savefig("graphs/roc_curve_comparison.png")
+plt.show()
+
+# 3. Model Accuracy Comparison
+plt.figure(figsize=(8, 5))
+
+sns.barplot(
+    data=results_df,
+    x="Model",
+    y="Accuracy"
+)
+
+plt.title("Model Accuracy Comparison")
+plt.ylabel("Accuracy")
+plt.ylim(0, 1)
+plt.tight_layout()
+plt.savefig("graphs/model_accuracy_comparison.png")
+plt.show()
+
+print("\nMODEL VISUALIZATION COMPLETED!")
 
